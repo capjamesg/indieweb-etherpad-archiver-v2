@@ -110,9 +110,9 @@ def get_etherpad_contents(source_url):
 
     etherpad_contents += """\n[[Category:Events]]\n"""
     if date[:4].isdigit():
-        etherpad_contents += f"""\n[[Category:{date}]]\n"""
+        etherpad_contents += f"""\n[[Category:{date[:4}]]\n"""
     else:
-        etherpad_contents += f"""\n[[Category:{datetime.now().year}]]\n"""
+        etherpad_contents += f"""\n[[Category:{str(datetime.now().year)}]]\n"""
 
     for pattern, category in CATEGORIES_REGISTER.items():
         if pattern in etherpad_url:
