@@ -71,15 +71,13 @@ def get_etherpad_contents(source_url):
             if link.get("href", "").startswith(ETHERPAD_DOMAIN):
                 etherpad_url = link.get("href")
         event_name = page.select(".p-name")[0]
+    elif source_url.startswith(ETHERPAD_DOMAIN):
         event_name = ""
-
+        etherpad_url = source_url
         for key, value in SLUG_REGISTER.items():
             if key in source_url:
                 event_name = value
                 break
-                
-    elif source_url.startswith(ETHERPAD_DOMAIN):
-        etherpad_url = source_url
     else:
         return None
 
