@@ -5,6 +5,7 @@ import pydle
 import requests
 from bs4 import BeautifulSoup
 from urllib.parse import urlparse as url_parse
+from datetime import datetime
 
 MEDIAWIKI_URL = os.environ.get("MEDIAWIKI_URL")
 LGNAME = os.environ.get("LGNAME")
@@ -97,6 +98,10 @@ def get_etherpad_contents(source_url):
     ) + "\n" + etherpad_contents
 
     etherpad_contents += """\n[[Category:Events]]\n"""
+    if date[:4].isdigit():
+        etherpad_contents += f"""\n[[Category:{date}]]\n"""
+    else:
+        etherpad_contents += f"""\n[[Category:{datetime.now().year}]]\n"""
 
     for pattern, category in CATEGORIES_REGISTER.items():
         if pattern in etherpad_url:
