@@ -28,6 +28,12 @@ CATEGORIES_REGISTER = {
     "-hwc-": "{{Homebrew Website Club}}",
 }
 
+SLUG_REGISTER = {
+    "hwc-europe": "Homebrew Website Club Europe",
+    "hwc-pacific": "Homebrew Website Club Pacific",
+    "hwc-eastern": "Homebrew Website Club Eastern",
+}
+
 session = requests.Session()
 
 
@@ -65,6 +71,13 @@ def get_etherpad_contents(source_url):
             if link.get("href", "").startswith(ETHERPAD_DOMAIN):
                 etherpad_url = link.get("href")
         event_name = page.select(".p-name")[0]
+        event_name = ""
+
+        for key, value in SLUG_REGISTER.items():
+            if key in source_url:
+                event_name = value
+                break
+                
     elif source_url.startswith(ETHERPAD_DOMAIN):
         etherpad_url = source_url
     else:
